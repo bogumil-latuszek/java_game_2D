@@ -5,9 +5,8 @@ import java.util.Map;
 
 public class DialogueNode {
     public String id;
-    public List<String> conditions;
     public String text;
-    public List<String> effects;
+    public List<DialogueEffect> effects; // executed when entering this node
 
     // next node routing
     public List<DialogueChoice> choices;     // null/empty = auto pathing

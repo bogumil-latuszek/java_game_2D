@@ -18,14 +18,16 @@ public class PlayerCharacterController {
     private float maxJumpDuration = 0.22f;
     private boolean canExtendJump;
     EntityComponentManager ecm;
+    private InteractionManager interactionManager;
     //public PlayerAction currentPlayerAction = PlayerAction.NONE;
     public PlayerAction horizontalMovement = PlayerAction.NONE;
     public PlayerAction verticalMovement = PlayerAction.NONE;
     public PlayerAction specialAction = PlayerAction.NONE;
     private int playerActionEventsSinceLastUpdate = 0;
 
-    public PlayerCharacterController(EntityComponentManager ecm){
+    public PlayerCharacterController(EntityComponentManager ecm, InteractionManager interactionManager){
         this.ecm = ecm;
+        this.interactionManager = interactionManager;
         EventBus.getInstance().subscribe(PlayerActionEvent.class, this::handlePlayerAction);
         EventBus.getInstance().subscribe(PlayerIDChanged.class, this::handlePlayerIDChanged);
         EventBus.getInstance().subscribe(MovePlayerEvent.class, this::handleMovePlayerEvent);
@@ -130,6 +132,14 @@ public class PlayerCharacterController {
             default:
                 jumpTimer = 0;
                 canExtendJump = false;
+        }
+        switch (specialAction) {
+            case INTERACT:
+                interactionManager.playerInteract();
+                break;
+            case ATTACK:
+                System.out.println("player attacks");
+                break;
         }
         playerActionEventsSinceLastUpdate = 0;
     }

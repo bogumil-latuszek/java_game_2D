@@ -1,7 +1,7 @@
 package io.github.JavaGame2D.Components;
 
 public class DialogueComponent implements Component{
-    public int dialogueID = -1;
+    public String dialogueID = null;
 
     @Override
     public Component makeCopy() {

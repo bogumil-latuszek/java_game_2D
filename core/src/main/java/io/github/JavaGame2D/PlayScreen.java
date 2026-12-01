@@ -8,6 +8,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import io.github.JavaGame2D.Dialogue.DialogueUI;
 import io.github.JavaGame2D.Enums.GameMode;
 import io.github.JavaGame2D.Systems.*;
 import io.github.JavaGame2D.UserInterface.GameHUD;
@@ -41,6 +42,9 @@ public class PlayScreen implements Screen {
     private PlayerDeathHandler playerDeathHandler;
     private TeleporterSystem teleporterSystem;
     private PlayerCameraController cameraController;
+    private DialogueUI dialogueUI;
+    private InteractionManager interactionManager;
+    private DialogueSystem dialogueSystem;
 
 
     public PlayScreen(GameManager gameManager){
@@ -69,7 +73,10 @@ public class PlayScreen implements Screen {
 
         // Instantiate play-only systems
         playerInterface = new PlayerInterface();
-        playerCharacterController = new PlayerCharacterController(ecm);
+        dialogueUI = new DialogueUI();
+        dialogueSystem = new DialogueSystem(ecm, fileSystem, dialogueUI);
+        interactionManager = new InteractionManager(dialogueSystem);
+        playerCharacterController = new PlayerCharacterController(ecm, interactionManager);
         animationSystem = new AnimationSystem(ecm, fileSystem, playerCharacterController, textureManager);
         playerInputSystem = new PlayerInputSystem();
         damageSystem = new DamageSystem(ecm);

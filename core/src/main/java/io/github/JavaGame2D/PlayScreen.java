@@ -65,7 +65,7 @@ public class PlayScreen implements Screen {
         // create HUD stage
         // ... add your health bar, score labels ...
         Skin uiskin = new Skin(Gdx.files.internal("ui/uiskin.json"));
-        inGameHUD = new GameHUD(uiskin);
+        inGameHUD = new GameHUD(uiskin);// TODO: remove?
 
         // create overlay stage
         gameOverlay = new Stage(new ScreenViewport());
@@ -73,7 +73,7 @@ public class PlayScreen implements Screen {
 
         // Instantiate play-only systems
         playerInterface = new PlayerInterface();
-        dialogueUI = new DialogueUI();
+        dialogueUI = new DialogueUI(gameOverlay, camera, uiskin);
         dialogueSystem = new DialogueSystem(ecm, fileSystem, dialogueUI);
         interactionManager = new InteractionManager(dialogueSystem);
         playerCharacterController = new PlayerCharacterController(ecm, interactionManager);
@@ -119,6 +119,7 @@ public class PlayScreen implements Screen {
             physicsSystem.update(delta);
             animationSystem.update(delta);
             cameraController.update();
+            dialogueSystem.update();
 
             playerDeathHandler.update(delta);
         }
@@ -129,6 +130,7 @@ public class PlayScreen implements Screen {
         // Render HUD
         inGameHUD.update(delta);
         inGameHUD.render();
+        dialogueUI.update(delta);
 
         // render overlay
         gameOverlay.act(delta);

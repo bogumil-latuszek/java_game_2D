@@ -47,12 +47,27 @@ public class PlayerInputSystem {
         return PlayerAction.NONE;
     }
 
+    private PlayerAction getExclusiveActionJustPressed (PlayerAction[] exclusiveActions){
+        ArrayList<PlayerAction> currentlyChosenExclusiveActions = new ArrayList<>();
+        for (PlayerAction action: exclusiveActions){
+            int keyCode = actionToKeyBindings.get(action);
+            if( Gdx.input.isKeyJustPressed(keyCode) ){
+                currentlyChosenExclusiveActions.add(action);
+            }
+        }
+        if (currentlyChosenExclusiveActions.size() == 1){
+            return currentlyChosenExclusiveActions.get(0);
+        }
+        // in case of no action or multiple conflicting actions, return none
+        return PlayerAction.NONE;
+    }
+
     public void update(){
 
         // the player can take many independent actions at once, but only one in each category
         PlayerAction horizontalMovementAction = getExclusiveAction(new PlayerAction[]{PlayerAction.GO_LEFT, PlayerAction.GO_RIGHT});
         PlayerAction verticalMovementAction = getExclusiveAction(new PlayerAction[]{PlayerAction.JUMP});
-        PlayerAction specialAction = getExclusiveAction(new PlayerAction[]{PlayerAction.ATTACK, PlayerAction.INTERACT});
+        PlayerAction specialAction = getExclusiveActionJustPressed(new PlayerAction[]{PlayerAction.ATTACK, PlayerAction.INTERACT});
 
 
         // changing level

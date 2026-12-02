@@ -1,0 +1,15 @@
+{
+  "id" : "friend",
+  "entryBranches" : [ ],
+  "defaultStartNodeID" : "greeting",
+  "nodes" : {
+    "greeting" : {
+      "id" : "greeting",
+      "text" : "Hello, It's nice to see you my friend.",
+      "effects" : [ ],
+      "choices" : [ ],
+      "branches" : [ ],
+      "defaultNextNodeID" : null
+    }
+  }
+}

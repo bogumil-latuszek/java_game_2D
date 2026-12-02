@@ -6,9 +6,14 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import io.github.JavaGame2D.Components.*;
+import io.github.JavaGame2D.Dialogue.Dialogue;
+import io.github.JavaGame2D.Dialogue.DialogueNode;
 import io.github.JavaGame2D.Enums.GameMode;
 import io.github.JavaGame2D.SaveData.ComponentFullNameMapper;
 import io.github.JavaGame2D.Systems.*;
+
+import java.util.ArrayList;
+import java.util.HashMap;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class GameManager extends Game {
@@ -45,6 +50,8 @@ public class GameManager extends Game {
 
         //createWallPrefab();
         //createPrefabLevel();
+        this.createDefaultDialogue();
+        this.createFriendPrefab();
 
         levelManager.changeCurrentLevel(5);
 
@@ -84,6 +91,51 @@ public class GameManager extends Game {
             default:
                 break;
         }
+    }
+
+    private void createDefaultDialogue(){
+        Dialogue dialogue = new Dialogue();
+        dialogue.id = "friend";
+        dialogue.entryBranches = new ArrayList<>();
+        dialogue.defaultStartNodeID = "greeting";
+        dialogue.nodes = new HashMap<>();
+
+        DialogueNode greetingNode = new DialogueNode();
+        greetingNode.id = "greeting";
+        greetingNode.text = "Hello, It's nice to see you my friend.";
+        greetingNode.branches = new ArrayList<>();
+        greetingNode.choices = new ArrayList<>();
+        greetingNode.effects = new ArrayList<>();
+        greetingNode.defaultNextNodeID = null;
+        dialogue.nodes.put(greetingNode.id, greetingNode);
+
+        fileSystem.saveDialogue(dialogue);
+
+    }
+
+    private void createFriendPrefab(){
+        int entityID = ecm.createEmptyEntity();
+
+        TransformComponent transformComponent = new TransformComponent();
+        ecm.addComponent(TransformComponent.class, transformComponent, entityID);
+
+        PhysicalBodyComponent body = new PhysicalBodyComponent();
+        body.dynamic = false;
+        body.usesGravity = false;
+        ecm.addComponent(PhysicalBodyComponent.class, body, entityID);
+
+        DrawableComponent drawable = new DrawableComponent();
+        drawable.textureID = 0;
+        drawable.textureIsTiled = true;
+        drawable.width = 1;
+        drawable.height = 2;
+        ecm.addComponent(DrawableComponent.class, drawable, entityID);
+
+        DialogueComponent dialogueComponent = new DialogueComponent();
+        dialogueComponent.dialogueID = "friend";
+        ecm.addComponent(DialogueComponent.class, dialogueComponent, entityID);
+
+        prefabManager.createPrefabFromEntity(entityID, "friend");
     }
 
     private void createWallPrefab(){

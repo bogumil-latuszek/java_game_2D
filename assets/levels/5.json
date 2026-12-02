@@ -1784,6 +1784,19 @@
       "DrawableComponent.renderingLayer" : "NEAR",
       "DrawableComponent.width" : 40.0
     }
+  }, {
+    "entityID" : 125,
+    "prefabName" : "friend",
+    "overrides" : {
+      "TransformComponent.position" : {
+        "x" : -6.5,
+        "y" : -20.5
+      },
+      "TransformComponent.previousPosition" : {
+        "x" : -6.5,
+        "y" : -20.5
+      }
+    }
   } ],
   "bakedEntities" : [ ],
   "validSpawnPoints" : {

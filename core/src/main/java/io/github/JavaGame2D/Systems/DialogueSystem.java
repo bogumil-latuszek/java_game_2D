@@ -27,6 +27,7 @@ public class DialogueSystem {
         this.fileSystem = fileSystem;
         playerEntityID = OptionalInt.empty();
         EventBus.getInstance().subscribe(PlayerIDChanged.class, this::handlePlayerIDChanged);
+        dialogueUI.registerDialogueSystem(this); // cross-reference
     }
 
     public void handlePlayerIDChanged(PlayerIDChanged event){
@@ -34,7 +35,7 @@ public class DialogueSystem {
     }
 
     public void advanceDialogueWith(int entityID){
-        if(this.dialogueSession.entityID == entityID){
+        if(this.dialogueSession != null && this.dialogueSession.entityID == entityID){
             advanceCurrentDialogue();
         }
         else{
@@ -62,7 +63,11 @@ public class DialogueSystem {
         String nextNodeID = this.autoChooseNextNode(currentNode);
 
         // if no next node available, return
-        if( nextNodeID.equals(dialogueSession.currentNodeID) ){
+//        if( nextNodeID.equals(dialogueSession.currentNodeID) ){
+//            return;
+//        }
+        if (nextNodeID == null){
+            this.endDialogueSession();
             return;
         }
         // enter new node
@@ -117,9 +122,16 @@ public class DialogueSystem {
         this.dialogueSession = new DialogueSession(dialogueOptional.get(), entityID);
 
         Optional<String> startNodeID = autoChooseEntryNode(this.dialogueSession.dialogue);
+        if (!startNodeID.isPresent()){
+            startNodeID = Optional.of(this.dialogueSession.dialogue.defaultStartNodeID);
+        }
         if(startNodeID.isPresent()){
             // update DialogueUI
-            this.dialogueUI.update(startNodeID.get());
+            DialogueNode startNode = this.dialogueSession.dialogue.nodes.get(startNodeID.get());
+            String speaker = dialogueSession.dialogue.id;
+            String text = startNode.text;
+            List<DialogueChoice> choices = startNode.choices;
+            this.dialogueUI.renderNode(speaker, text, choices);
         }
         else{
             //TODO: log that no dialogue could be found
@@ -139,7 +151,10 @@ public class DialogueSystem {
         // do effects
         this.doEffects(node.effects);
         //update DialogueUI
-        dialogueUI.update(nodeID);
+        String speaker = dialogueSession.dialogue.id;
+        String text = node.text;
+        List<DialogueChoice> choices = node.choices;
+        this.dialogueUI.renderNode(speaker, text, choices);
     }
 
     public void choose(int choiceNumber){

@@ -95,6 +95,19 @@ public class FileSystem {
         }
     }
 
+    public void saveDialogue(Dialogue dialogue) {
+        String path = "assets/dialogue/" + dialogue.id + ".json";
+        FileHandle fileHandle = Gdx.files.local(path);
+        // Ensure the parent directory exists
+        fileHandle.file().getParentFile().mkdirs();
+
+        try{
+            mapper.writeValue(new File(path), dialogue);
+        } catch (Exception e) {
+            Gdx.app.error("JacksonSerializer", "Failed to serialize dialogue: " + dialogue.id, e);
+        }
+    }
+
     public Optional<Dialogue> loadDialogue(String dialogueID){
         FileHandle file = Gdx.files.internal("dialogue/" + dialogueID + ".json");
         if (!file.exists()) {

@@ -127,6 +127,7 @@ public class DialogueSystem {
         }
         if(startNodeID.isPresent()){
             // update DialogueUI
+            this.dialogueSession.currentNodeID = startNodeID.get();
             DialogueNode startNode = this.dialogueSession.dialogue.nodes.get(startNodeID.get());
             String speaker = dialogueSession.dialogue.id;
             String text = startNode.text;

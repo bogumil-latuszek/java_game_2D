@@ -51,7 +51,7 @@ public class GameManager extends Game {
         //createWallPrefab();
         //createPrefabLevel();
         this.createDefaultDialogue();
-        this.createFriendPrefab();
+        //this.createFriendPrefab();
 
         levelManager.changeCurrentLevel(5);
 
@@ -101,13 +101,28 @@ public class GameManager extends Game {
         dialogue.nodes = new HashMap<>();
 
         DialogueNode greetingNode = new DialogueNode();
-        greetingNode.id = "greeting";
         greetingNode.text = "Hello, It's nice to see you my friend.";
         greetingNode.branches = new ArrayList<>();
         greetingNode.choices = new ArrayList<>();
         greetingNode.effects = new ArrayList<>();
-        greetingNode.defaultNextNodeID = null;
-        dialogue.nodes.put(greetingNode.id, greetingNode);
+        greetingNode.defaultNextNodeID = "chitchat";
+        dialogue.nodes.put("greeting", greetingNode);
+
+        DialogueNode chitchatNode = new DialogueNode();
+        chitchatNode.text = "So, how's your day going? Bumped into any evil shadows lately?";
+        chitchatNode.branches = new ArrayList<>();
+        chitchatNode.choices = new ArrayList<>();
+        chitchatNode.effects = new ArrayList<>();
+        chitchatNode.defaultNextNodeID = "bye";
+        dialogue.nodes.put("chitchat", chitchatNode);
+
+        DialogueNode byeNode = new DialogueNode();
+        byeNode.text = "Huh, that's fine, you'll live. Just try to avoid them from now on";
+        byeNode.branches = new ArrayList<>();
+        byeNode.choices = new ArrayList<>();
+        byeNode.effects = new ArrayList<>();
+        byeNode.defaultNextNodeID = null;
+        dialogue.nodes.put("bye", byeNode);
 
         fileSystem.saveDialogue(dialogue);
 

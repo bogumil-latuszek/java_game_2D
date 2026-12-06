@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Map;
 
 public class DialogueNode {
-    public String id;
     public String text;
     public List<DialogueEffect> effects; // executed when entering this node
 
@@ -16,7 +15,6 @@ public class DialogueNode {
 
     // empty constructor for jackson
     public DialogueNode() {
-        this.id = "";
         this.text = "";
         this.effects = new ArrayList<>();
         this.choices = new ArrayList<>();

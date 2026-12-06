@@ -6,6 +6,23 @@
     "chitchat" : {
       "text" : "So, how's your day going? Bumped into any evil shadows lately?",
       "effects" : [ ],
+      "choices" : [ {
+        "text" : "yes",
+        "nextNodeID" : "warning",
+        "conditions" : [ ],
+        "effects" : [ ]
+      }, {
+        "text" : "no",
+        "nextNodeID" : "good_luck",
+        "conditions" : [ ],
+        "effects" : [ ]
+      } ],
+      "branches" : [ ],
+      "defaultNextNodeID" : null
+    },
+    "good_luck" : {
+      "text" : "No? I wish I was that lucky! This morning, one of them touched me and it stung like hell. Believe me, you don't want to experience what that feels like, friend.",
+      "effects" : [ ],
       "choices" : [ ],
       "branches" : [ ],
       "defaultNextNodeID" : "bye"
@@ -17,8 +34,15 @@
       "branches" : [ ],
       "defaultNextNodeID" : "chitchat"
     },
+    "warning" : {
+      "text" : "Huh, that sucks. Just try to avoid them from now on",
+      "effects" : [ ],
+      "choices" : [ ],
+      "branches" : [ ],
+      "defaultNextNodeID" : "bye"
+    },
     "bye" : {
-      "text" : "Huh, that's fine, you'll live. Just try to avoid them from now on",
+      "text" : "I'll be here if you need me, see ya",
       "effects" : [ ],
       "choices" : [ ],
       "branches" : [ ],

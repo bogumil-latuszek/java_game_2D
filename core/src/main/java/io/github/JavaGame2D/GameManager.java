@@ -7,6 +7,7 @@ import com.badlogic.gdx.math.Vector2;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 import io.github.JavaGame2D.Components.*;
 import io.github.JavaGame2D.Dialogue.Dialogue;
+import io.github.JavaGame2D.Dialogue.DialogueChoice;
 import io.github.JavaGame2D.Dialogue.DialogueNode;
 import io.github.JavaGame2D.Enums.GameMode;
 import io.github.JavaGame2D.SaveData.ComponentFullNameMapper;
@@ -112,12 +113,41 @@ public class GameManager extends Game {
         chitchatNode.text = "So, how's your day going? Bumped into any evil shadows lately?";
         chitchatNode.branches = new ArrayList<>();
         chitchatNode.choices = new ArrayList<>();
+
+        DialogueChoice ch1 = new DialogueChoice();
+        ch1.text = "yes";
+        ch1.nextNodeID = "warning";
+
+        DialogueChoice ch2 = new DialogueChoice();
+        ch2.text = "no";
+        ch2.nextNodeID = "good_luck";
+
+        chitchatNode.choices.add(ch1);
+        chitchatNode.choices.add(ch2);
+
         chitchatNode.effects = new ArrayList<>();
-        chitchatNode.defaultNextNodeID = "bye";
+        chitchatNode.defaultNextNodeID = null;
         dialogue.nodes.put("chitchat", chitchatNode);
 
+        DialogueNode goodLuckNode = new DialogueNode();
+        goodLuckNode.text = "No? I wish I was that lucky! This morning, one of them touched me and it stung like hell." +
+                            " Believe me, you don't want to experience what that feels like, friend.";
+        goodLuckNode.branches = new ArrayList<>();
+        goodLuckNode.choices = new ArrayList<>();
+        goodLuckNode.effects = new ArrayList<>();
+        goodLuckNode.defaultNextNodeID = "bye";
+        dialogue.nodes.put("good_luck", goodLuckNode);
+
+        DialogueNode warningNode = new DialogueNode();
+        warningNode.text = "Huh, that sucks. Just try to avoid them from now on";
+        warningNode.branches = new ArrayList<>();
+        warningNode.choices = new ArrayList<>();
+        warningNode.effects = new ArrayList<>();
+        warningNode.defaultNextNodeID = "bye";
+        dialogue.nodes.put("warning", warningNode);
+
         DialogueNode byeNode = new DialogueNode();
-        byeNode.text = "Huh, that's fine, you'll live. Just try to avoid them from now on";
+        byeNode.text = "I'll be here if you need me, see ya";
         byeNode.branches = new ArrayList<>();
         byeNode.choices = new ArrayList<>();
         byeNode.effects = new ArrayList<>();

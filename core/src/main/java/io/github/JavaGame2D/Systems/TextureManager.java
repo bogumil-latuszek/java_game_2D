@@ -72,6 +72,7 @@ public class TextureManager {
         registerTexture(28, "door.png");
         registerTexture(29, "tile_background.png");
         registerTexture(30, "treasure_chest.png");
+        registerTexture(31, "friend.png");
     }
 }
 

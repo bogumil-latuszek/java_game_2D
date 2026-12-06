@@ -72,15 +72,16 @@
     "entityID" : 4,
     "prefabName" : "shadow",
     "overrides" : {
+      "DrawableComponent.mirrorVertical" : true,
       "ColliderComponent.height" : 1.5,
       "PhysicalBodyComponent.ignoresPhysicalCollision" : true,
       "TransformComponent.position" : {
-        "x" : -2.4102943,
-        "y" : -20.807781
+        "x" : -0.5,
+        "y" : -20.0
       },
       "TransformComponent.previousPosition" : {
-        "x" : -2.4102943,
-        "y" : -20.807781
+        "x" : -0.5,
+        "y" : -20.0
       },
       "DamageEmitterComponent.damageAmount" : 10,
       "DamageEmitterComponent.selfDestructsOnImpact" : true,
@@ -1788,14 +1789,17 @@
     "entityID" : 125,
     "prefabName" : "friend",
     "overrides" : {
+      "DrawableComponent.textureID" : 31,
+      "DrawableComponent.textureIsTiled" : false,
       "TransformComponent.position" : {
-        "x" : -6.5,
-        "y" : -20.5
+        "x" : -5.9500012,
+        "y" : -20.641323
       },
       "TransformComponent.previousPosition" : {
-        "x" : -6.5,
-        "y" : -20.5
-      }
+        "x" : -5.9500012,
+        "y" : -20.641323
+      },
+      "DrawableComponent.zOrder" : 1
     }
   } ],
   "bakedEntities" : [ ],

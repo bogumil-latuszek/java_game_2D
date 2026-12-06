@@ -120,6 +120,7 @@ public class EntityComponentManager {
         this.addComponent(PhysicalBodyComponent.class, body, entityID);
 
         DrawableComponent drawable = new DrawableComponent();
+        drawable.zOrder = 10;
         this.addComponent(DrawableComponent.class, drawable, entityID);
 
         ColliderComponent collider = new ColliderComponent();

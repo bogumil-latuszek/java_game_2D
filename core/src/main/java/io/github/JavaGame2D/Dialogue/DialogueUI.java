@@ -28,7 +28,7 @@ public class DialogueUI {
     // ---- Configuration ----
     private static final float CHARS_PER_SECOND = 40f;
     private static final float BOX_MAX_WIDTH = 500f;
-    private static final float BOX_MARGIN_ABOVE_NPC = 0f;
+    private static final float BOX_MARGIN_ABOVE_NPC = 100f;
     private static final float SCREEN_EDGE_PADDING = 8f;
 
     // widgets
